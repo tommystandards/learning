@@ -1,4 +1,4 @@
-# Learning standards
+# Learning
 
 Learn a programming language with an agent that teaches from a concept map, quizzes against a rubric, and keeps a record in which no one can set a status by hand.
 

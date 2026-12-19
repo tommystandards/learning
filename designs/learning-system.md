@@ -103,7 +103,7 @@ Observed on 30 Nov 2026.
 | Rust map | 24 concepts, 55 checks, seven areas, and a teaching guide that bridges from C++ and C# | tommystandards/rust at `263f041` |
 | Tommy's record | His private `learning` repository holds `rust.toml` with its header and no events, and a verify workflow pinned to `ef83cf5` | Read through `gh` |
 | A dry run | `learning next rust` printed `cargo-basics`, its two checks and the teaching guide | Run through `uvx` |
-| TJentic's selection | TJentic selects `learning@tommystandards` | [tjentic#36](https://github.com/tjentic/tjentic/pull/36), merged 30 Nov |
+| TJentic's selection | TJentic selects `learning@tjentic`, named `learning@tommystandards` since 19 Dec | [tjentic#36](https://github.com/tjentic/tjentic/pull/36), merged 30 Nov |
 | "TJentic's current quiz" | Not in TJentic. It was tommystandards/personal's `explain-and-quiz` with `learning_progress.py`, which kept `learning-progress.local.md` Git-excluded in one checkout. [tommystandards/personal#6](https://github.com/tommystandards/personal/pull/6) replaced it with `learning:quiz` on 29 Nov. No such file exists under `~/projects` on Tommy's Linux machine, so it has nothing to carry over | TJentic `main` searched; tommystandards/personal `42df0b2` and `9bcb6a7` |
 | Legacy material | TJ Agents' learning repository and the learning skills of its C++ and .NET repositories | [Legacy material](#9-legacy-material) |
 
@@ -590,7 +590,7 @@ With TJ, writes move out of the agent's shell. TJ launches each agent shell with
 
 Nothing in this design needs to be built first. [#5](https://github.com/tommystandards/learning/pull/5) and [#6](https://github.com/tommystandards/learning/pull/6), shipped on 30 Nov, changed today's skills so he pastes nothing. While an agent builds in a project that selects learning, it teaches and asks nothing he doesn't ask for. Once the change is finished and verified, `explain` offers a lesson, before the pull request merges. The lesson runs in a new session, in chunks of at most three concepts, in chat and with no prerequisite lessons, and `quiz` offers one debrief question after each chunk. The marketplace pin moves to #6 after it merges. Checked on 30 Nov:
 
-- TJentic selects `learning@tommystandards` ([tjentic#36](https://github.com/tjentic/tjentic/pull/36)), and the marketplace pins it at `3c627a9`, which has #5's `explain` and `quiz`, until #6's pin.
+- TJentic selects `learning@tjentic`, named `learning@tommystandards` since 19 Dec, ([tjentic#36](https://github.com/tjentic/tjentic/pull/36)), and the marketplace pins it at `3c627a9`, which has #5's `explain` and `quiz`, until #6's pin.
 - His record repository exists with `rust.toml` started from tommystandards/rust and no events.
 - `learning next rust` runs through uvx and prints `cargo-basics`.
 - uv and a signed-in gh are on his Linux machine.
