@@ -6,7 +6,7 @@ import pytest
 from learning.github import ConflictError, GhCli, GhResult, GitHubError
 from learning.locations import Repository
 
-REPO = Repository("tjentic", "rust-standards")
+REPO = Repository("tommystandards", "rust")
 
 
 class ScriptedGh:
@@ -38,7 +38,7 @@ def test_login_asks_gh_for_the_signed_in_user() -> None:
 def test_head_asks_for_the_default_branch_commit_sha() -> None:
     gh = ScriptedGh(ok("abc123\n"))
     assert GhCli(gh).head(REPO) == "abc123"
-    assert gh.calls[0][0][1] == "repos/tjentic/rust-standards/commits/HEAD"
+    assert gh.calls[0][0][1] == "repos/tommystandards/rust/commits/HEAD"
 
 
 def test_read_decodes_the_file_at_a_ref() -> None:
@@ -55,7 +55,7 @@ def test_read_decodes_the_file_at_a_ref() -> None:
     assert (file.text, file.blob) == ("héllo", "blob1")
     assert (
         gh.calls[0][0][1]
-        == "repos/tjentic/rust-standards/contents/a/b.toml?ref=deadbeef"
+        == "repos/tommystandards/rust/contents/a/b.toml?ref=deadbeef"
     )
 
 

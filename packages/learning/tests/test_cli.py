@@ -8,8 +8,8 @@ from learning.locations import Repository
 from learning.memory import InMemoryGitHub
 
 NOW = datetime(2026, 11, 30, 19, 0, tzinfo=UTC)
-PUBLISHER = Repository("tjentic", "rust-standards")
-MAP_ARG = "tjentic/rust-standards"
+PUBLISHER = Repository("tommystandards", "rust")
+MAP_ARG = "tommystandards/rust"
 
 
 @pytest.fixture

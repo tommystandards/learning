@@ -7,7 +7,7 @@ from learning.locations import MapRef, Repository
 from learning.memory import InMemoryGitHub
 from learning.store import RecordStore, SubjectExistsError, UnknownSubjectError
 
-PUBLISHER = Repository("tjentic", "rust-standards")
+PUBLISHER = Repository("tommystandards", "rust")
 RECORD = Repository("tester", "learning")
 MAP_REF = MapRef(PUBLISHER)
 T0 = datetime(2026, 11, 30, tzinfo=UTC)

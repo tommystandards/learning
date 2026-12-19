@@ -21,7 +21,7 @@ from learning.progress import NextKind
 from learning.store import SubjectExistsError, UnknownSubjectError
 from learning.verdict import Status, Verdict
 
-PUBLISHER = Repository("tjentic", "rust-standards")
+PUBLISHER = Repository("tommystandards", "rust")
 MAP_REF = MapRef(PUBLISHER)
 IMMUTABLE = ("immutable", "shadowing")
 

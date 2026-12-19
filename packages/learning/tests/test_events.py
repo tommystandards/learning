@@ -16,7 +16,7 @@ from learning.locations import MapRef, Repository
 from learning.verdict import Verdict
 
 T0 = datetime(2026, 11, 30, 19, 0, tzinfo=UTC)
-MAP_REF = MapRef(Repository("tjentic", "rust-standards"))
+MAP_REF = MapRef(Repository("tommystandards", "rust"))
 
 
 def ask(number: int = 1, minutes: int = 0, concept: str = "move") -> Asked:
