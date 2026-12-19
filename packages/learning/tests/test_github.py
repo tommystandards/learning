@@ -54,8 +54,7 @@ def test_read_decodes_the_file_at_a_ref() -> None:
     assert file is not None
     assert (file.text, file.blob) == ("héllo", "blob1")
     assert (
-        gh.calls[0][0][1]
-        == "repos/tommystandards/rust/contents/a/b.toml?ref=deadbeef"
+        gh.calls[0][0][1] == "repos/tommystandards/rust/contents/a/b.toml?ref=deadbeef"
     )
 
 
