@@ -5,7 +5,12 @@ from learning.events import Asked, QuestionSource, Record
 from learning.github import ConflictError
 from learning.locations import MapRef, Repository
 from learning.memory import InMemoryGitHub
-from learning.store import RecordStore, SubjectExistsError, UnknownSubjectError
+from learning.store import (
+    PublicRecordError,
+    RecordStore,
+    SubjectExistsError,
+    UnknownSubjectError,
+)
 
 PUBLISHER = Repository("tommystandards", "rust")
 RECORD = Repository("tester", "learning")
@@ -38,6 +43,20 @@ def test_create_writes_a_header_and_load_reads_it_back(github: InMemoryGitHub) -
     assert stored.record.events == ()
     assert store.subjects() == ("rust",)
     assert github.writes[-1][1:] == ("rust.toml", "Start rust")
+
+
+def test_nothing_is_written_to_a_record_that_is_not_private(
+    github: InMemoryGitHub,
+) -> None:
+    store = RecordStore(github, RECORD)
+    store.create("rust", MAP_REF)
+    github.public.add(RECORD)
+    written = list(github.writes)
+    with pytest.raises(PublicRecordError, match=r"tester/learning isn't private"):
+        store.create("cpp", MAP_REF)
+    with pytest.raises(PublicRecordError, match="Keep your record in a private"):
+        store.append("rust", asked)
+    assert github.writes == written
 
 
 def test_create_refuses_to_overwrite(github: InMemoryGitHub) -> None:

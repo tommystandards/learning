@@ -4,6 +4,8 @@ The record is a private repository of yours, `<your login>/learning`, with one T
 
 ## Create the record and start a subject
 
+The record holds your answers, so it must be private: the tool refuses to write to one that isn't. A fork of this repository takes the name `learning` too. If you have one, rename the fork first.
+
 ```sh
 gh repo create learning --private
 uvx --from "git+https://github.com/tommystandards/learning#subdirectory=packages/learning" \
@@ -11,8 +13,6 @@ uvx --from "git+https://github.com/tommystandards/learning#subdirectory=packages
 ```
 
 `learning start` prints `Started rust in rust.toml: 24 concepts from tommystandards/rust:standards/guide/concepts.toml` and commits `rust.toml`, which holds only its header. The second argument is the language publisher, `OWNER/REPO` or `OWNER/REPO:PATH` when its map is not at `standards/guide/concepts.toml`.
-
-A fork of this repository takes that same name. If you have one, rename the fork or keep your record elsewhere: the record holds your answers and must be private.
 
 To use another repository, pass `--record OWNER/REPO` to every command.
 

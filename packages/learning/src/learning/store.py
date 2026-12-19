@@ -20,6 +20,10 @@ class SubjectExistsError(LearningError):
     """Raised when `start` would overwrite an existing record."""
 
 
+class PublicRecordError(LearningError):
+    """Raised when a write would publish answers in a repository that isn't private."""
+
+
 @dataclass(frozen=True, slots=True)
 class StoredRecord:
     record: Record
@@ -56,6 +60,7 @@ class RecordStore:
 
     def create(self, subject: str, map_ref: MapRef) -> None:
         path = subject + SUFFIX
+        self._require_private()
         if self._github.read(self.repository, path) is not None:
             raise SubjectExistsError(f"{self.repository} already has {path}")
         text = Record.new_text(subject, map_ref)
@@ -70,6 +75,7 @@ class RecordStore:
         If another session wrote first, read again and rebuild from the newer record.
         """
         path = subject + SUFFIX
+        self._require_private()
         for _attempt in range(MAX_ATTEMPTS):
             stored = self.load(subject)
             event = build(stored.record)
@@ -83,3 +89,10 @@ class RecordStore:
                 continue
             return Appended(updated, event)
         raise ConflictError(f"{self.repository}:{path} kept changing; try again")
+
+    def _require_private(self) -> None:
+        if not self._github.private(self.repository):
+            raise PublicRecordError(
+                f"{self.repository} isn't private, so nothing is written to it. "
+                "Keep your record in a private repository."
+            )

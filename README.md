@@ -31,7 +31,7 @@ flowchart TB
 | 6 | Each language publisher owns its `standards/guide/concepts.toml` and `teaching.md` |
 | 7 | One commit per event, in the learner's private repository `<you>/learning` |
 
-Try it against the Rust map, in any directory with [uv](https://docs.astral.sh/uv/) and a signed-in [gh](https://cli.github.com/):
+Try it against the Rust map, in any directory with [uv](https://docs.astral.sh/uv/) and a signed-in [gh](https://cli.github.com/). The record holds your answers, so the tool writes only to a private repository; if you forked this one, rename the fork first, since it takes the name `learning` too:
 
 ```sh
 gh repo create learning --private

@@ -1,5 +1,5 @@
 [project]
-name = "learning-standards"
+name = "learning-workspace"
 version = "0.0.0.dev0"
 description = "Learning and tutoring plugin for Claude Code and Codex"
 requires-python = ">=3.12"

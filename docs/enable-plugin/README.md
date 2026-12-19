@@ -14,6 +14,8 @@ Ask Claude to quiz you on a concept, or invoke `/learning:quiz`.
 
 Every tommystandards plugin is installed from one marketplace, `tommystandards/marketplace`, as `<name>@tommystandards`. The marketplace pins the commit of each plugin, so you get the version it has reviewed.
 
+If you installed `learning@tjentic`, [move to the new name](https://github.com/tommystandards/marketplace#move-from-the-tjentic-name) first.
+
 **Claude Code.**
 
 ```sh

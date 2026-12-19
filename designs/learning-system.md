@@ -590,7 +590,7 @@ With TJ, writes move out of the agent's shell. TJ launches each agent shell with
 
 Nothing in this design needs to be built first. [#5](https://github.com/tommystandards/learning/pull/5) and [#6](https://github.com/tommystandards/learning/pull/6), shipped on 30 Nov, changed today's skills so he pastes nothing. While an agent builds in a project that selects learning, it teaches and asks nothing he doesn't ask for. Once the change is finished and verified, `explain` offers a lesson, before the pull request merges. The lesson runs in a new session, in chunks of at most three concepts, in chat and with no prerequisite lessons, and `quiz` offers one debrief question after each chunk. The marketplace pin moves to #6 after it merges. Checked on 30 Nov:
 
-- TJentic selects `learning@tjentic`, named `learning@tommystandards` since 19 Dec, ([tjentic#36](https://github.com/tjentic/tjentic/pull/36)), and the marketplace pins it at `3c627a9`, which has #5's `explain` and `quiz`, until #6's pin.
+- TJentic selects `learning@tjentic`, named `learning@tommystandards` since 19 Dec ([tjentic#36](https://github.com/tjentic/tjentic/pull/36)), and the marketplace pins it at `3c627a9`, which has #5's `explain` and `quiz`, until #6's pin.
 - His record repository exists with `rust.toml` started from tommystandards/rust and no events.
 - `learning next rust` runs through uvx and prints `cargo-basics`.
 - uv and a signed-in gh are on his Linux machine.
@@ -810,7 +810,7 @@ Each question carries the recommendation an independent review made. On 30 Nov 2
 - **Decided (Tommy, 30 November 2026):** How often may `tutor` interrupt? Never unasked while an agent builds. In a lesson, once per chunk, with Skip offered. It replaces one question per piece of code, which [#5](https://github.com/tommystandards/learning/pull/5) shipped.
 - **Decided (Tommy, 30 November 2026):** Daily budget? Start at 5 while the warm-up backlog exists, then the tool's 10.
 - **Decided (Tommy, 30 November 2026):** With `second-use`, does code he writes himself count as evidence? No. Questions about it do. It matters only if he chooses `second-use`.
-- **Decided (Tommy, 30 November 2026):** Where is the plugin selected? Keep `learning@tommystandards` in TJentic's shared settings now, and move it to his personal layer once TJ reads that layer.
+- **Decided (Tommy, 30 November 2026):** Where is the plugin selected? Keep `learning@tjentic`, named `learning@tommystandards` since 19 Dec, in TJentic's shared settings now, and move it to his personal layer once TJ reads that layer.
 - **Decided (Tommy, 30 November 2026):** Port the tool to Rust? Later, written by an agent, once his record shows the errors, traits and modules areas as fluent, so he can read what it wrote.
 - **Decided (Tommy, 30 November 2026):** Renovate and D7? Approve both: Renovate on the record repository, so its verify pin moves without a hand edit, and TJentic's D7, so the marketplace's pins, which steps 5 and 6a wait on, move too.
 - **Decided (Tommy, 30 November 2026):** Private repositories? Record nothing from them, including ones he owns, until he has one he wants questions about.

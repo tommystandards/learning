@@ -9,7 +9,7 @@ resolution-markers = [
 [manifest]
 members = [
     "learning",
-    "learning-standards",
+    "learning-workspace",
 ]
 
 [[package]]
@@ -133,7 +133,7 @@ requires-dist = [
 ]
 
 [[package]]
-name = "learning-standards"
+name = "learning-workspace"
 version = "0.0.0.dev0"
 source = { virtual = "." }
 
