@@ -428,7 +428,7 @@ Every command is deterministic. The agent supplies only judgement: concept ids, 
 | `learning check MAP.toml [--root DIR] [--previous OLD.toml]` | A local map | Nothing | Kept; `--previous` is new |
 | `learning verify [--directory DIR]` | The record, each cited map and the record repository's `verify.toml` | Nothing. Now also checks `settings.toml` without reading it as a record, and checks `met`, `self-report` and `imported` ids, follows `map-moved`, and accepts a reverted break that `verify.toml` names ([12](#12-running-it)) | Kept |
 | `learning settings [KEY [VALUE]]` | `settings.toml` in the record repository | With a value only: `settings.toml` with that key set, in one commit, or nothing when it already has that value, the default included. Otherwise it prints the key's value, or every setting, and whether each came from the file or the default. `due` and `verify` skip the file as a record | New. [3.6](#36-the-settings-file) |
-| `learning --version` | Nothing | Nothing. Prints the tool's version and the py-fsrs version it runs | New |
+| `learning --version` | Nothing | Nothing. Prints the tool's version and the py-fsrs version it runs | The tool's version shipped in [#44](https://github.com/tommystandards/learning/pull/44); the py-fsrs version is new |
 
 With `LEARNING_READ_ONLY=1` in its environment, every command that writes refuses and says why, and the reading commands work. TJ sets it for agents' shells ([7.6](#76-what-tjentic-adds)).
 

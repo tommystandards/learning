@@ -68,13 +68,13 @@ This repository no longer publishes a marketplace of its own. The plugin is list
 
 ## Install the command for a terminal
 
-The skills fetch the tool from this repository's Git location when `learning` is not on `PATH`. To run `learning` in a plain terminal too, install it:
+The skills fetch the tool from this repository's Git location unless `learning --version` on `PATH` prints 0.2.0 or later. To run `learning` in a plain terminal too, install it:
 
 ```sh
 uv tool install "git+https://github.com/tommystandards/learning#subdirectory=packages/learning"
 learning --help
 ```
 
-If you installed it before 20 December 2026, run the same command with `--force` to replace that copy: an older copy writes to a record repository that isn't private, such as a fork named `learning`. The skills use the `learning` on `PATH` only when `learning --version` prints 0.2.0 or later.
+Unless `learning --version` prints 0.2.0 or later, run the same command with `--force` to replace your copy: an older copy writes to a record repository that isn't private, such as a fork named `learning`.
 
 Next, [keep a record](../keep-a-record/README.md).

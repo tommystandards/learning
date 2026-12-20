@@ -101,6 +101,15 @@ def test_next_refuses_to_resume_a_question_in_a_record_that_is_not_private(
         commands.next_concept(started, "rust")
 
 
+def test_due_and_show_leave_out_a_question_in_a_record_that_is_not_private(
+    started: Workspace, github: InMemoryGitHub
+) -> None:
+    commands.ask(started, "rust")
+    github.public.add(started.store.repository)
+    assert commands.due(started, "rust").open_questions == ()
+    assert commands.show_concepts(started, "rust").question is None
+
+
 def test_ask_takes_a_contextual_question_for_a_named_concept(
     started: Workspace,
 ) -> None:

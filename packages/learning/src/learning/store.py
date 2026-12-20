@@ -90,10 +90,14 @@ class RecordStore:
             return Appended(updated, event)
         raise ConflictError(f"{self.repository}:{path} kept changing; try again")
 
+    def private(self) -> bool:
+        return self._github.private(self.repository)
+
     def require_private(self) -> None:
         """Refuse a record repository that isn't private: answers there are public."""
-        if not self._github.private(self.repository):
+        if not self.private():
             raise PublicRecordError(
                 f"{self.repository} isn't private, so nothing is written to it. "
-                "Keep your record in a private repository."
+                "Keep your record in a private repository: make this one private, "
+                "or rename it and pass --record OWNER/REPO naming a private one."
             )
