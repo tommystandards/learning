@@ -4,11 +4,11 @@ The record is a private repository of yours, `<your login>/learning`, with one T
 
 ## Create the record and start a subject
 
-The record holds your answers, so it must be private: the tool refuses to write to one that isn't. A fork of this repository takes the name `learning` too. If you have one, rename the fork first.
+The record holds your answers, so it must be private: the tool refuses to write to one that isn't. Reading one that isn't private still works, but `due` and `show` leave out its open question, and `next` refuses while one is open, since its answer couldn't be recorded. A fork of this repository takes the name `learning` too. If you have one, rename the fork first.
 
 ```sh
 gh repo create learning --private
-uvx --from "git+https://github.com/tommystandards/learning#subdirectory=packages/learning" \
+uvx --isolated --from "git+https://github.com/tommystandards/learning#subdirectory=packages/learning" \
   learning start rust tommystandards/rust
 ```
 

@@ -35,9 +35,9 @@ Try it against the Rust map, in any directory with [uv](https://docs.astral.sh/u
 
 ```sh
 gh repo create learning --private
-uvx --from "git+https://github.com/tommystandards/learning#subdirectory=packages/learning" \
+uvx --isolated --from "git+https://github.com/tommystandards/learning#subdirectory=packages/learning" \
   learning start rust tommystandards/rust
-uvx --from "git+https://github.com/tommystandards/learning#subdirectory=packages/learning" \
+uvx --isolated --from "git+https://github.com/tommystandards/learning#subdirectory=packages/learning" \
   learning next rust
 ```
 

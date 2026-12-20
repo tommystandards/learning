@@ -98,6 +98,6 @@ class RecordStore:
         if not self.private():
             raise PublicRecordError(
                 f"{self.repository} isn't private, so nothing is written to it. "
-                "Keep your record in a private repository: make this one private, "
-                "or rename it and pass --record OWNER/REPO naming a private one."
+                "Keep your record in a private repository: rename a fork named "
+                "learning, create a private learning and run learning start there."
             )
