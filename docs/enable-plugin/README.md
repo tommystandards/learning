@@ -75,6 +75,6 @@ uv tool install "git+https://github.com/tommystandards/learning#subdirectory=pac
 learning --help
 ```
 
-If you installed it before 20 December 2026, run the same command with `--force` to replace that copy. The skills run the `learning` on `PATH` first, and an older copy still writes to a record repository that isn't private, such as a fork named `learning`.
+If you installed it before 20 December 2026, run the same command with `--force` to replace that copy: an older copy writes to a record repository that isn't private, such as a fork named `learning`. The skills use the `learning` on `PATH` only when `learning --version` prints 0.2.0 or later.
 
 Next, [keep a record](../keep-a-record/README.md).

@@ -125,6 +125,8 @@ def next_concept(workspace: Workspace, subject: str) -> NextResult:
         return NextResult(subject, step.kind, None, None)
     question = state.record.open_question()
     if step.kind is NextKind.OPEN and question is not None:
+        # Its answer would be refused, so don't put the question to the learner.
+        workspace.store.require_private()
         # The checks must be the ones the question will be judged against.
         pinned = workspace.library.load(state.record.map_ref, question.map_commit)
         return NextResult(

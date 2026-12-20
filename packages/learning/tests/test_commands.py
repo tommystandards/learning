@@ -18,7 +18,7 @@ from learning.events import Answered, QuestionSource, Skipped
 from learning.locations import MapRef, Repository
 from learning.memory import InMemoryGitHub
 from learning.progress import NextKind
-from learning.store import SubjectExistsError, UnknownSubjectError
+from learning.store import PublicRecordError, SubjectExistsError, UnknownSubjectError
 from learning.verdict import Status, Verdict
 
 PUBLISHER = Repository("tommystandards", "rust")
@@ -90,6 +90,15 @@ def test_ask_refuses_while_a_question_is_open_and_next_lists_it_first(
     assert pending.kind is NextKind.OPEN
     assert pending.question is not None
     assert pending.question.id == 1
+
+
+def test_next_refuses_to_resume_a_question_in_a_record_that_is_not_private(
+    started: Workspace, github: InMemoryGitHub
+) -> None:
+    commands.ask(started, "rust")
+    github.public.add(started.store.repository)
+    with pytest.raises(PublicRecordError, match="isn't private"):
+        commands.next_concept(started, "rust")
 
 
 def test_ask_takes_a_contextual_question_for_a_named_concept(

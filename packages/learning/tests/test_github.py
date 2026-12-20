@@ -35,6 +35,18 @@ def test_login_asks_gh_for_the_signed_in_user() -> None:
     assert gh.calls[0][0] == ["api", "user", "--jq", ".login"]
 
 
+@pytest.mark.parametrize(
+    ("visibility", "private"),
+    [("private", True), ("public", False), ("internal", False)],
+)
+def test_private_is_true_only_for_a_private_repository(
+    visibility: str, private: bool
+) -> None:
+    gh = ScriptedGh(ok(visibility + "\n"))
+    assert GhCli(gh).private(REPO) is private
+    assert gh.calls[0][0] == ["api", "repos/tommystandards/rust", "--jq", ".visibility"]
+
+
 def test_head_asks_for_the_default_branch_commit_sha() -> None:
     gh = ScriptedGh(ok("abc123\n"))
     assert GhCli(gh).head(REPO) == "abc123"

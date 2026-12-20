@@ -45,7 +45,7 @@ def test_create_writes_a_header_and_load_reads_it_back(github: InMemoryGitHub) -
     assert github.writes[-1][1:] == ("rust.toml", "Start rust")
 
 
-def test_nothing_is_written_to_a_record_that_is_not_private(
+def test_store_refuses_to_write_a_record_that_is_not_private(
     github: InMemoryGitHub,
 ) -> None:
     store = RecordStore(github, RECORD)
