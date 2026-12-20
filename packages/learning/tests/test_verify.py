@@ -11,7 +11,7 @@ from learning.locations import MapRef, Repository
 from learning.memory import InMemoryGitHub
 from learning.verify import GitHistory, VerifyError, verify
 
-PUBLISHER = Repository("tjentic", "rust-standards")
+PUBLISHER = Repository("tommystandards", "rust")
 RECORD = Repository("tester", "learning")
 
 

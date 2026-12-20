@@ -43,15 +43,15 @@ The rubric is the contract: a question tests understanding only through its chec
 
 ## Write the teaching guide
 
-Create the file `teaching` names. It holds everything that is true of teaching this language to this learner and not to one concept: which comparisons to draw, which compiler messages and tools to show, the usual misconceptions and the house conventions to teach to. The tool hands it to the skills with every lesson and question. [The Rust teaching guide](https://github.com/tommystandards/rust-standards/blob/main/standards/guide/teaching.md) is an example.
+Create the file `teaching` names. It holds everything that is true of teaching this language to this learner and not to one concept: which comparisons to draw, which compiler messages and tools to show, the usual misconceptions and the house conventions to teach to. The tool hands it to the skills with every lesson and question. [The Rust teaching guide](https://github.com/tommystandards/rust/blob/main/standards/guide/teaching.md) is an example.
 
 ## Check it in CI
 
-Run `learning check` in the publisher's workflow. It reports unique ids, known prerequisites, no cycles, teaching order, two to four checks per concept, at least one question per concept and an existing teaching guide. Replace `COMMIT` with the full SHA of the learning-standards commit to run.
+Run `learning check` in the publisher's workflow. It reports unique ids, known prerequisites, no cycles, teaching order, two to four checks per concept, at least one question per concept and an existing teaching guide. Replace `COMMIT` with the full SHA of the tommystandards/learning commit to run.
 
 ```yaml
       - uses: astral-sh/setup-uv@1c37ad07a6a961277cf70c0d37d6f313000f5884
-      - run: uv tool run --isolated --python 3.12 --from "git+https://github.com/tommystandards/learning-standards.git@COMMIT#subdirectory=packages/learning" learning check standards/guide/concepts.toml
+      - run: uv tool run --isolated --python 3.12 --from "git+https://github.com/tommystandards/learning.git@COMMIT#subdirectory=packages/learning" learning check standards/guide/concepts.toml
 ```
 
 Run the same command locally from the publisher's root. A learner then starts the subject with `learning start <subject> OWNER/REPO`, as [Keep a record](../keep-a-record/README.md) shows.

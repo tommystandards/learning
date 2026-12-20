@@ -1,5 +1,6 @@
 import json
 from datetime import UTC, datetime
+from importlib.metadata import version
 from pathlib import Path
 
 import pytest
@@ -8,8 +9,8 @@ from learning.locations import Repository
 from learning.memory import InMemoryGitHub
 
 NOW = datetime(2026, 11, 30, 19, 0, tzinfo=UTC)
-PUBLISHER = Repository("tjentic", "rust-standards")
-MAP_ARG = "tjentic/rust-standards"
+PUBLISHER = Repository("tommystandards", "rust")
+MAP_ARG = "tommystandards/rust"
 
 
 @pytest.fixture
@@ -95,6 +96,14 @@ def test_text_output_for_a_person(
     assert out.startswith("Question 1 (move)")
     _, out, _ = call(environment, capsys, "record", "rust", "1", "--skipped")
     assert "Recorded skipped" in out
+
+
+def test_version_prints_the_installed_version(
+    environment: Environment, capsys: pytest.CaptureFixture[str]
+) -> None:
+    with pytest.raises(SystemExit, match=r"^0$"):
+        run(["--version"], environment)
+    assert capsys.readouterr().out == f"learning {version('learning')}\n"
 
 
 def test_a_failure_prints_an_error_and_exits_one(

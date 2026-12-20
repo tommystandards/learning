@@ -5,20 +5,22 @@ The plugin supplies the skills `learning:explain` and `learning:quiz`. It has no
 To try the local checkout in Claude Code, pass its path:
 
 ```sh
-claude --plugin-dir /path/to/learning-standards/plugins/learning
+claude --plugin-dir /path/to/learning/plugins/learning
 ```
 
 Ask Claude to quiz you on a concept, or invoke `/learning:quiz`.
 
 ## Install from the marketplace
 
-Every tjentic plugin is installed from one marketplace, `tommystandards/marketplace`, as `<name>@tjentic`. The marketplace pins the commit of each plugin, so you get the version it has reviewed.
+Every tommystandards plugin is installed from one marketplace, `tommystandards/marketplace`, as `<name>@tommystandards`. The marketplace pins the commit of each plugin, so you get the version it has reviewed.
+
+If you installed `learning@tjentic`, [move to the new name](https://github.com/tommystandards/marketplace#move-from-the-tjentic-name) first.
 
 **Claude Code.**
 
 ```sh
 claude plugin marketplace add tommystandards/marketplace
-claude plugin install learning@tjentic --scope local
+claude plugin install learning@tommystandards --scope local
 ```
 
 Open a fresh session in the project.
@@ -27,34 +29,34 @@ Open a fresh session in the project.
 
 ```sh
 codex plugin marketplace add tommystandards/marketplace
-codex plugin add learning@tjentic
+codex plugin add learning@tommystandards
 ```
 
-The Codex install enables the plugin for your user. To scope it to one trusted project, set `enabled = false` under `[plugins."learning@tjentic"]` in the user config, and `enabled = true` under the same table in the project's `.codex/config.toml`. Start or resume a session, then select `learning:quiz` from the skill picker.
+The Codex install enables the plugin for your user. To scope it to one trusted project, set `enabled = false` under `[plugins."learning@tommystandards"]` in the user config, and `enabled = true` under the same table in the project's `.codex/config.toml`. Start or resume a session, then select `learning:quiz` from the skill picker.
 
 ## Select it in a project
 
-A project selects the plugin by name only: it declares the `tjentic` marketplace and enables `learning@tjentic` in the host's project settings. The project holds no version. The marketplace's pin decides it.
+A project selects the plugin by name only: it declares the `tommystandards` marketplace and enables `learning@tommystandards` in the host's project settings. The project holds no version. The marketplace's pin decides it.
 
 ```json
 {
   "extraKnownMarketplaces": {
-    "tjentic": {
+    "tommystandards": {
       "source": { "source": "github", "repo": "tommystandards/marketplace" }
     }
   },
-  "enabledPlugins": { "learning@tjentic": true }
+  "enabledPlugins": { "learning@tommystandards": true }
 }
 ```
 
 That is `.claude/settings.json` for Claude Code. For Codex, use `.codex/config.toml`:
 
 ```toml
-[marketplaces.tjentic]
+[marketplaces.tommystandards]
 source_type = "git"
 source = "https://github.com/tommystandards/marketplace.git"
 
-[plugins."learning@tjentic"]
+[plugins."learning@tommystandards"]
 enabled = true
 ```
 
@@ -66,11 +68,13 @@ This repository no longer publishes a marketplace of its own. The plugin is list
 
 ## Install the command for a terminal
 
-The skills fetch the tool from this repository's Git location when `learning` is not on `PATH`. To run `learning` in a plain terminal too, install it:
+The skills fetch the tool from this repository's Git location unless `learning --version` on `PATH` prints 0.2.0 or later. To run `learning` in a plain terminal too, install it:
 
 ```sh
-uv tool install "git+https://github.com/tommystandards/learning-standards#subdirectory=packages/learning"
+uv tool install "git+https://github.com/tommystandards/learning#subdirectory=packages/learning"
 learning --help
 ```
+
+Unless `learning --version` prints 0.2.0 or later, run the same command with `--force` to replace your copy: an older copy writes to a record repository that isn't private, such as a fork named `learning`.
 
 Next, [keep a record](../keep-a-record/README.md).

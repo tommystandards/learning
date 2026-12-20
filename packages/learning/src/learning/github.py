@@ -30,6 +30,10 @@ class GitHub(Protocol):
         """The signed-in user's login."""
         ...
 
+    def private(self, repository: Repository) -> bool:
+        """Whether only those given access can read the repository."""
+        ...
+
     def head(self, repository: Repository) -> str:
         """The commit at the head of the repository's default branch."""
         ...
@@ -95,6 +99,10 @@ class GhCli:
 
     def login(self) -> str:
         return self._call(["api", "user", "--jq", ".login"]).stdout.strip()
+
+    def private(self, repository: Repository) -> bool:
+        result = self._call(["api", f"repos/{repository}", "--jq", ".visibility"])
+        return result.stdout.strip() == "private"
 
     def head(self, repository: Repository) -> str:
         endpoint = f"repos/{repository}/commits/HEAD"

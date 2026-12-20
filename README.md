@@ -1,4 +1,4 @@
-# Learning standards
+# Learning
 
 Learn a programming language with an agent that teaches from a concept map, quizzes against a rubric, and keeps a record in which no one can set a status by hand.
 
@@ -31,17 +31,17 @@ flowchart TB
 | 6 | Each language publisher owns its `standards/guide/concepts.toml` and `teaching.md` |
 | 7 | One commit per event, in the learner's private repository `<you>/learning` |
 
-Try it against the Rust map, in any directory with [uv](https://docs.astral.sh/uv/) and a signed-in [gh](https://cli.github.com/):
+Try it against the Rust map, in any directory with [uv](https://docs.astral.sh/uv/) and a signed-in [gh](https://cli.github.com/). The record holds your answers, so the tool writes only to a private repository; if you forked this one, rename the fork first, since it takes the name `learning` too:
 
 ```sh
 gh repo create learning --private
-uvx --from "git+https://github.com/tommystandards/learning-standards#subdirectory=packages/learning" \
-  learning start rust tommystandards/rust-standards
-uvx --from "git+https://github.com/tommystandards/learning-standards#subdirectory=packages/learning" \
+uvx --isolated --from "git+https://github.com/tommystandards/learning#subdirectory=packages/learning" \
+  learning start rust tommystandards/rust
+uvx --isolated --from "git+https://github.com/tommystandards/learning#subdirectory=packages/learning" \
   learning next rust
 ```
 
-The second command commits `rust.toml` to your private `learning` repository and prints `Started rust in rust.toml: 24 concepts from tommystandards/rust-standards:standards/guide/concepts.toml`. The third prints the first concept, its checks and how Rust is taught.
+The second command commits `rust.toml` to your private `learning` repository and prints `Started rust in rust.toml: 24 concepts from tommystandards/rust:standards/guide/concepts.toml`. The third prints the first concept, its checks and how Rust is taught.
 
 [Keep a record](docs/keep-a-record/README.md) · [Enable the plugin](docs/enable-plugin/README.md) · [Add a language](docs/add-a-language/README.md) · [Read the design](designs/learning-system.md)
 

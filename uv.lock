@@ -9,7 +9,7 @@ resolution-markers = [
 [manifest]
 members = [
     "learning",
-    "learning-standards",
+    "learning-workspace",
 ]
 
 [[package]]
@@ -117,7 +117,7 @@ wheels = [
 
 [[package]]
 name = "learning"
-version = "0.1.0"
+version = "0.2.0"
 source = { editable = "packages/learning" }
 dependencies = [
     { name = "fsrs" },
@@ -133,7 +133,7 @@ requires-dist = [
 ]
 
 [[package]]
-name = "learning-standards"
+name = "learning-workspace"
 version = "0.0.0.dev0"
 source = { virtual = "." }
 

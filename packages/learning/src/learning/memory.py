@@ -31,9 +31,14 @@ class InMemoryGitHub:
         self._repositories: dict[Repository, _Repository] = {}
         self.writes: list[tuple[Repository, str, str]] = []
         self.before_write: Callable[[], None] | None = None
+        self.public: set[Repository] = set()
 
     def login(self) -> str:
         return self._login
+
+    def private(self, repository: Repository) -> bool:
+        self._existing(repository)
+        return repository not in self.public
 
     def commit(self, repository: Repository, files: dict[str, str]) -> str:
         """Add a commit changing `files`, as a push from outside the tool would."""

@@ -4,7 +4,7 @@ from learning.library import Library, MapUnavailableError
 from learning.locations import MapRef, Repository
 from learning.memory import InMemoryGitHub
 
-PUBLISHER = Repository("tjentic", "rust-standards")
+PUBLISHER = Repository("tommystandards", "rust")
 
 
 def test_load_reads_the_map_and_its_teaching_guide(github: InMemoryGitHub) -> None:

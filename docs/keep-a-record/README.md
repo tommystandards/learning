@@ -4,13 +4,15 @@ The record is a private repository of yours, `<your login>/learning`, with one T
 
 ## Create the record and start a subject
 
+The record holds your answers, so it must be private: the tool refuses to write to one that isn't. Reading one that isn't private still works, but `due` and `show` leave out its open question, and `next` refuses while one is open, since its answer couldn't be recorded. A fork of this repository takes the name `learning` too. If you have one, rename the fork first.
+
 ```sh
 gh repo create learning --private
-uvx --from "git+https://github.com/tommystandards/learning-standards#subdirectory=packages/learning" \
-  learning start rust tommystandards/rust-standards
+uvx --isolated --from "git+https://github.com/tommystandards/learning#subdirectory=packages/learning" \
+  learning start rust tommystandards/rust
 ```
 
-`learning start` prints `Started rust in rust.toml: 24 concepts from tommystandards/rust-standards:standards/guide/concepts.toml` and commits `rust.toml`, which holds only its header. The second argument is the language publisher, `OWNER/REPO` or `OWNER/REPO:PATH` when its map is not at `standards/guide/concepts.toml`.
+`learning start` prints `Started rust in rust.toml: 24 concepts from tommystandards/rust:standards/guide/concepts.toml` and commits `rust.toml`, which holds only its header. The second argument is the language publisher, `OWNER/REPO` or `OWNER/REPO:PATH` when its map is not at `standards/guide/concepts.toml`.
 
 To use another repository, pass `--record OWNER/REPO` to every command.
 
@@ -28,7 +30,7 @@ The agent judges each checklist point and runs `learning record`, which appends 
 
 ## Check the record in CI
 
-Add this workflow to the record repository as `.github/workflows/verify.yml`. Replace `COMMIT` with the full SHA of the learning-standards commit to run.
+Add this workflow to the record repository as `.github/workflows/verify.yml`. Replace `COMMIT` with the full SHA of the tommystandards/learning commit to run.
 
 ```yaml
 name: Verify
@@ -44,7 +46,7 @@ jobs:
           fetch-depth: 0
           persist-credentials: false
       - uses: astral-sh/setup-uv@1c37ad07a6a961277cf70c0d37d6f313000f5884
-      - run: uv tool run --isolated --python 3.12 --from "git+https://github.com/tommystandards/learning-standards.git@COMMIT#subdirectory=packages/learning" learning verify
+      - run: uv tool run --isolated --python 3.12 --from "git+https://github.com/tommystandards/learning.git@COMMIT#subdirectory=packages/learning" learning verify
         env:
           GH_TOKEN: ${{ github.token }}
 ```

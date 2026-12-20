@@ -15,7 +15,7 @@ from learning.progress import NextKind, Progress, due_reviews, next_step, replay
 from learning.verdict import Status, Verdict
 
 T0 = datetime(2026, 11, 29, 18, 0, tzinfo=UTC)
-MAP_REF = MapRef(Repository("tjentic", "rust-standards"))
+MAP_REF = MapRef(Repository("tommystandards", "rust"))
 
 
 def exchange(

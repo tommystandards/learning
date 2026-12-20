@@ -125,6 +125,8 @@ def next_concept(workspace: Workspace, subject: str) -> NextResult:
         return NextResult(subject, step.kind, None, None)
     question = state.record.open_question()
     if step.kind is NextKind.OPEN and question is not None:
+        # Its answer would be refused, so don't put the question to the learner.
+        workspace.store.require_private()
         # The checks must be the ones the question will be judged against.
         pinned = workspace.library.load(state.record.map_ref, question.map_commit)
         return NextResult(
@@ -273,6 +275,14 @@ def struggling(workspace: Workspace, subject: str, concept: str) -> StrugglingRe
     return StrugglingResult(replay(appended.record)[known.id])
 
 
+def _resumable(workspace: Workspace, record: Record) -> Asked | None:
+    """The open question, unless its answer would be refused for a public record."""
+    question = record.open_question()
+    if question is None or not workspace.store.private():
+        return None
+    return question
+
+
 def due(
     workspace: Workspace, subject: str | None = None, limit: int = DEFAULT_REVIEW_LIMIT
 ) -> DueResult:
@@ -283,7 +293,7 @@ def due(
     answered_today = 0
     for name in names:
         state = _subject(workspace, name)
-        question = state.record.open_question()
+        question = _resumable(workspace, state.record)
         if question is not None:
             open_questions.append(OpenQuestion(name, question))
         answered_today += sum(
@@ -315,7 +325,7 @@ def show_concepts(workspace: Workspace, subject: str) -> ShowResult:
         )
         for concept in state.loaded.concept_map.concepts
     )
-    return ShowResult(subject, state.record.open_question(), rows)
+    return ShowResult(subject, _resumable(workspace, state.record), rows)
 
 
 def show_concept(workspace: Workspace, subject: str, concept: str) -> ConceptDetail:
@@ -326,7 +336,9 @@ def show_concept(workspace: Workspace, subject: str, concept: str) -> ConceptDet
         for event in state.record.events
         if isinstance(event, Answered) and asks[event.asked].concept == concept
     )
-    return ConceptDetail(state.lesson(concept), state.record.open_question(), answers)
+    return ConceptDetail(
+        state.lesson(concept), _resumable(workspace, state.record), answers
+    )
 
 
 def show_areas(workspace: Workspace, subject: str) -> AreasResult:
@@ -348,7 +360,7 @@ def show_areas(workspace: Workspace, subject: str) -> AreasResult:
                 fluent=statuses.count(Status.FLUENT),
             )
         )
-    return AreasResult(subject, state.record.open_question(), tuple(rows))
+    return AreasResult(subject, _resumable(workspace, state.record), tuple(rows))
 
 
 def check(map_path: Path, root: Path) -> CheckResult:

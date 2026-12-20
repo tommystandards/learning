@@ -67,7 +67,7 @@ questions = ["Option or Result for parsing a port?"]
 
 TEACHING = "Compare with C++ and C#. Show the compiler message first."
 NOW = datetime(2026, 11, 30, 19, 0, tzinfo=UTC)
-PUBLISHER = Repository("tjentic", "rust-standards")
+PUBLISHER = Repository("tommystandards", "rust")
 RECORD = Repository("tester", "learning")
 MAP_REF = MapRef(PUBLISHER)
 
