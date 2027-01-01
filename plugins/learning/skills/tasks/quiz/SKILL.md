@@ -1,6 +1,8 @@
 ---
 name: quiz
 description: "Use when quizzing the learner on a concept and recording the result: after each lesson chunk, or when they ask for a quiz or a debrief on finished work, have a review due or say they are struggling with a concept. Never unasked while writing code."
+metadata:
+  covers-commands: ["learning ask", "uvx learning ask", "learning record", "uvx learning record", "learning struggling", "uvx learning struggling"]
 ---
 
 # Quiz a concept
