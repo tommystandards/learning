@@ -1,6 +1,10 @@
 ---
 name: explain
 description: Use when answering a learner who asks to learn a concept of their subject or for a lesson on a finished change, or offering that lesson after a verified implementation in a project that selects learning. Never unasked while writing code.
+metadata:
+  covers-phrases: ["teach me", "help me understand", "give me a lesson"]
+  loads-on: {say: Teach me how leases work}
+  not-on: {say: Fix the lease}
 ---
 
 # Explain a concept
